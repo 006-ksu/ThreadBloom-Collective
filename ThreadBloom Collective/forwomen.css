@@ -1,0 +1,132 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #333;
+    line-height: 1.6;
+    background-color: #f9f9f9;
+}
+
+header {
+   background: url('https://i.pinimg.com/736x/72/38/63/723863d79d69bde9ec9fb57e50811faa.jpg') no-repeat center/cover;
+    padding: 70px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+header h1 {
+   color: rgb(255, 255, 255);
+font-family: Inter;
+}
+
+
+main {
+    padding: 20px;
+}
+
+.category {
+    margin-bottom: 40px;
+}
+
+.category h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #000;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    background-color: #fff;
+    padding: 15px;
+    border: 1px solid #ddd;
+    text-align: center;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+.product-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+.product-card button{
+     background: url('https://i.pinimg.com/736x/5c/d9/d2/5cd9d2dd8f9bcaaa4d2139d19bc23023.jpg') no-repeat center/cover;
+    width: 50px;
+    height: 50px;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+    text-indent: -9999px; /* Скрыть текст, если не нужен */
+    align-content: end;
+}
+
+.product-card img {
+    width: 150px;
+    height: auto;
+    margin-bottom: 10px;
+}
+я
+.product-card p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 10px;
+    align: justify;
+}
+
+.product-card .price {
+    color: #000;
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.product-card button {
+    background-color: #000;
+    color: #fff;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.product-card button:hover {
+    background-color: #333;
+}
+.color-controls {
+    text-align: center;
+    padding: 20px;
+    background-color: #f9f9f9;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
+.color-controls input[type="button"] {
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #FFC0CB;
+    color: white;
+    transition: background-color 0.3s;
+}
+
+.color-controls input[type="button"]:hover {
+    background-color: #E0FFFF;
+}
+
+@media (max-width: 600px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин</title>
+   
+    <link rel="stylesheet" href="shop.css">
+    <!-- Подключение jQuery через CDN -->
+   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+   <script>
+    function addToCart(id, title, price) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    // Проверка, есть ли товар уже в корзине
+    const existing = cart.find(item => item.id === id);
+    if (existing) {
+      existing.quantity += 1;
+    } else {
+      cart.push({ id, title, price, quantity: 1 });
+    }
+
+    localStorage.setItem('cart', JSON.stringify(cart));
+
+    updateCartCount();
+  }
+
+  function updateCartCount() {
+    let cartCount = document.getElementById('cart-count');
+  
+    if (!cartCount) {
+      cartCount = document.createElement('span');
+      cartCount.id = 'cart-count';
+      cartCount.textContent = '0';
+      const cartButton = document.querySelector('.cart-button');
+      if (cartButton) {
+        cartButton.appendChild(cartCount);
+      } else {
+        console.error('Кнопка .cardbutton не найдена');
+        return;
+      }
+    }
+
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+    cartCount.textContent = totalCount;
+  }
+
+  document.addEventListener('DOMContentLoaded', updateCartCount);
+   </script>
+</head>
+<body>
+    <header class="header">
+        <h1 class="title">Магазин</h1>
+    </header>
+ <script language="JavaScript" type="text/JavaScript" defer>
+    function redirectTo(url) {
+      window.location.href = url;
+    }
+    
+    </script>
+   <button class="custom-button" name="cartbutton" onclick="redirectTo('cart.html')">
+  Перейти в корзину
+</button>
+
+    <div class="section">
+        <div class="subtitle">Выберите категорию</div>
+        <div class="gender-blocks">
+            <button class="gender-button"  onclick="redirectTo('Forwomen.html')">
+                <img src="https://i.pinimg.com/736x/30/f2/fc/30f2fc6fdb92ad563d16c10f6e466668.jpg" alt="Women">
+                <p>Женщинам</p>
+            </button>
+            <button class="gender-button" onclick="redirectTo('formen.html')">
+                <img src="https://i.pinimg.com/736x/38/e9/50/38e9506a774bd043b87e2aac70740629.jpg" alt="Men">
+                <p>Мужчинам</p>
+            </button>
+        </div>
+    </div>
+
+    <section class="section">
+        <h2 class="subtitle">Популярное</h2>
+        <div class="popular-items">
+            <div class="product-card" id="1">
+                <img src="https://i.pinimg.com/736x/05/44/71/054471897c0fc6020823e8266df6efd3.jpg" alt="Топ" />
+                <h3>Топ чёрный женский</h3>
+                <p>Чёрный базовый топ — это универсальный элемент гардероба...</p>
+                <div class="price-cart">
+                    <span>$4.99</span>
+                    <button onclick=" addToCart(1, 'Топ черный женский', 4.99)" class="cart-button" name="top" aria-label="Добавить в корзину"></button>
+                </div>
+            </div>
+            <div class="product-card" id="5">
+                <img src="https://i.pinimg.com/736x/ff/62/c6/ff62c68965fe9f0217152ce9819d475b.jpg" alt="Джинсы" />
+                <h3>Джинсы оверсайз</h3>
+                <p>Одна из самых популярных и универсальных моделей в мире моды...</p>
+                <div class="price-cart">
+                    <span>$20.00</span>
+                    <button onclick=" addToCart(5, 'Джинсы оверсайз', 20.00)" class="cart-button" name="jeans" aria-label="Добавить в корзину"></button>
+                </div>
+            </div>
+            <div class="product-card" id="6">
+                <img src="https://i.pinimg.com/736x/47/1f/3e/471f3ead011551c8c6d85681c17d6b53.jpg" alt="Vans" />
+                <h3>Vans</h3>
+                <p>Кроссовки Vans — это не просто обувь, это целая культура...</p>
+                <div class="price-cart">
+                    <span>$18.99</span>
+                    <button onclick=" addToCart(6, 'Vans', 18.99)" class="cart-button" name="vans" aria-label="Добавить в корзину"></button>
+                </div>
+            </div>
+            <div class="product-card" id="7">
+                <img src="https://i.pinimg.com/736x/5f/e0/fb/5fe0fba01c95851280f7fe46f1480a49.jpg" alt="Shirt" />
+                <h3>Рубашка белая оверсайз</h3>
+                <p>Классическая белая рубашка — это основополагающий элемент гардероба...</p>
+                <div class="price-cart">
+                    <span>$34.99</span>
+                    <button onclick=" addToCart(7, 'Рубашка белая оверсайз', 34.99)" class="cart-button" name="shirt" aria-label="Добавить в корзину"></button>
+                </div>
+            </div>
+            <div class="product-card" id="8">
+                <img src="https://i.pinimg.com/736x/78/06/77/78067773c16fd63197f2c1331d777ba3.jpg" alt="Longsliv" />
+                <h3>Лонгслив обтягивающий с майкой внизу</h3>
+                <p>Обтягивающий лонгслив с майкой внизу — это стильный и универсальный элемент гардероба...</p>
+                <div class="price-cart">
+                    <span>$39.99</span>
+                    <button onclick=" addToCart(8, 'Лонгслив обтягивающий с майкой внизу', 39.99)" class="cart-button" name="longsliv" aria-label="Добавить в корзину"></button>
+                </div>
+            </div>
+            <div class="product-card" id="9">
+                <img src="https://i.pinimg.com/736x/a7/22/35/a7223595c67e7f6a08a4ea2b0502b471.jpg" alt="Suit" />
+                <h3>Брючный костюм мужской</h3>
+                <p>Мужской брючный костюм — это один из самых универсальных и стильных элементов мужского гардероба</p>
+                <div class="price-cart">
+                    <span>$100.00</span>
+                    <button  onclick=" addToCart(9, 'Брючный костюм мужской', 100.00)"class="cart-button" name="suit" aria-label="Добавить в корзину"></button>
+                </div>
+            </div>
+            <div class="product-card" id="10">
+                <img src="https://i.pinimg.com/736x/8f/da/49/8fda495b05c9409240a47efda529d3e9.jpg" alt="Shoes" />
+                <h3>Туфли 𝐋𝐨𝐮𝐛𝐨𝐮𝐭𝐢𝐧</h3>
+                <p>Туфли Christian Louboutin — это не просто обувь, это настоящая икона стиля и элегантности.</p>
+                <div class="price-cart">
+                    <span>$99.99</span>
+                    <button  onclick=" addToCart(10 , 'Туфли 𝐋𝐨𝐮𝐛𝐨𝐮𝐭𝐢𝐧', 99.99)"class="cart-button" name="louboutin" aria-label="Добавить в корзину"></button>
+                </div>
+            </div>
+            <div class="product-card" id="11">
+                <img src="https://i.pinimg.com/736x/14/c3/6c/14c36cc8b62c0ea3b62d44d6127a5be6.jpg" alt="Pink bag" />
+                <h3>Сумка пухлая розовая</h3>
+                <p>Пухлая розовая сумка — это не просто аксессуар, а проявление стиля, индивидуальности и настроения.</p>
+                <div class="price-cart">
+                    <span>$44.99</span>
+                    <button onclick=" addToCart(11 , 'Сумка пухлая розовая', 44.99)" class="cart-button" name="bag" aria-label="Добавить в корзину"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="subtitle">Скидки</h2>
+        <div class="popular-items">
+            <div class="product-card" id="12">
+                <img src="https://i.pinimg.com/736x/12/77/ce/1277cebe123a0142659e678e944f0e27.jpg" alt="Свитер" />
+                <h3>Свитер кремовый с горлом</h3>
+                <p>Свитер кремовый с горлом — это универсальный элемент гардероба...</p>
+                <div class="price-cart">
+                    <span class="old-price">$49.99</span>
+                    <span class="new-price">$39.99</span>
+                    <button onclick=" addToCart(12 , 'Свитер кремовый с горлом', 39.99)"  class="cart-button" name="sweater" aria-label="Добавить в корзину"></button>
+                </div>
+            </div>
+            <div class="product-card" id="13">
+                <img src="https://i.pinimg.com/736x/59/23/eb/5923eb311004c1b5c366111497b61478.jpg" alt="Берцы" />
+                <h3>Берцы</h3>
+                <p>Берцы — это специализированная обувь...</p>
+                <div class="price-cart">
+                    <span class="old-price">$80.00</span>
+                    <span class="new-price">$65.00</span>
+                    <button onclick=" addToCart(13 , 'Берцы', 65.00)"class="cart-button" name="boots" aria-label="Добавить в корзину"></button>
+                </div>
+            </div>
+            <div class="product-card" id="14">
+                <img src="https://i.pinimg.com/736x/bb/eb/80/bbeb8083143dda1f1acf6585c0c8f972.jpg" alt="Топ" />
+                <h3>Леопардовый топ</h3>
+                <p>Леопардовый топ — это стильный и смелый элемент одежды...</p>
+                <div class="price-cart">
+                    <span class="old-price">$22.99</span>
+                    <span class="new-price">$18.99</span>
+                    <button onclick=" addToCart(14 , 'Леопардовый топ', 18.99)" class="cart-button" name="leopard-top" aria-label="Добавить в корзину"></button>
+                </div>
+            </div>
+            <div class="product-card" id="15">
+                <img src="https://i.pinimg.com/736x/dc/42/96/dc42969e232437877d80150e46211e6a.jpg" alt="Шарф" />
+                <h3>Шарф в клетку</h3>
+                <p>Клетчатый шарф — это универсальный аксессуар, который не только согревает в холодные дни...</p>
+                <div class="price-cart">
+                    <span class="old-price">$19.99</span>
+                    <span class="new-price">$14.99</span>
+                    <button onclick=" addToCart(15 , 'Шарф в клетку', 14.99)" class="cart-button" name="scarf" aria-label="Добавить в корзину"></button>
+                </div>
+            </div>
+            <div class="product-card" id="16">
+                <img src="https://i.pinimg.com/736x/af/39/a6/af39a624a315af6c2d1e96037d7fdd76.jpg" alt="Пиджак" />
+                <h3>Укороченный пиджак</h3>
+                <p>Укороченный пиджак — это стильный и универсальный элемент гардероба...</p>
+                <div class="price-cart">
+                    <span class="old-price">$69.99</span>
+                    <span class="new-price">$54.99</span>
+                    <button onclick=" addToCart(16 , 'Укороченный пиджак', 54.99)"class="cart-button" name="jacket" aria-label="Добавить в корзину"></button>
+                </div>
+            </div>
+            <div class="product-card" id="17">
+                <img src="https://i.pinimg.com/736x/54/66/57/5466574072ac97181ab983d30f2f0dbc.jpg" alt="Очки" />
+                <h3>Солнечные очки</h3>
+                <p>Солнечные очки — это не просто модный аксессуар...</p>
+                <div class="price-cart">
+                    <span class="old-price">$3.99</span>
+                    <span class="new-price">$1.99</span>
+                    <button onclick=" addToCart(17 , 'Солнечные очки', 1.99)" class="cart-button" name="sunglasses" aria-label="Добавить в корзину"></button>
+                </div>
+            </div>
+            <div class="product-card" id="18">
+                <img src="https://i.pinimg.com/736x/9b/4b/b2/9b4bb2a2fe08ca1ee5362e34e8049f33.jpg" alt="Олимпийка" />
+                <h3>Олимпийка винтаж</h3>
+                <p>Винтажная олимпийка — это не просто предмет одежды, а настоящая находка для любителей ретро-стиля.</p>
+                <div class="price-cart">
+                    <span class="old-price">$55.99</span>
+                    <span class="new-price">$45.99</span>
+                    <button onclick=" addToCart(18 , 'Олимпийка винтаж', 45.99)" class="cart-button" name="olympic" aria-label="Добавить в корзину"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="subtitle">Категории</h2>
+        <div class="categories">
+            <button class="category-button" onclick="goToSections('top wear')" >
+                <img src="https://i.pinimg.com/736x/6b/4e/12/6b4e121c3fa8a900ed87f2a10431922f.jpg" width="20" height="auto" alt="Верхняя одежда">Верхняя одежда
+            </button>
+            <button class="category-button" onclick="goToSections('accessories')">
+                <img src="https://i.pinimg.com/736x/e4/ce/41/e4ce41e6f71bcc881c222e13f8de69e6.jpg" width="20" height="auto" alt="Аксессуары">Аксессуары
+            </button>
+            <button class="category-button" onclick="goToSections('bag')" >
+                <img src="https://i.pinimg.com/736x/57/cf/13/57cf139415f7bb0f9fb976be296c3b79.jpg" width="20" height="auto" alt="Сумки">Сумки
+            </button>
+            <button class="category-button" onclick="goToSections('Shirts')">
+                <img src="https://i.pinimg.com/736x/a1/23/51/a1235133be1a9da3d9229597ee875cf8.jpg" width="20" height="auto" alt="Рубашки">Рубашки
+            </button>
+            <button class="category-button" onclick="goToSections('bottom-wear')">
+                <img src="https://i.pinimg.com/736x/b3/48/62/b34862df23c888ffebacfc04c05d7ad3.jpg" width="20" height="auto" alt="Футболки и Толстовки">Футболки и Толстовки
+            </button>
+            <button class="category-button" onclick="goToSections('jeans')">
+                <img src="https://i.pinimg.com/736x/c2/24/70/c2247051dfbe26fea23ef2295eb29ba3.jpg" width="20" height="auto" alt="Джинсы">Джинсы
+            </button>
+            <button class="category-button" onclick="goToSection('Skirts and dresses')">
+                <img src="https://i.pinimg.com/736x/d9/c2/2d/d9c22d07d1f0ede065602d8cb3bbb06d.jpg" width="20" height="auto" alt="Платье и юбки">Платье и юбки
+            </button>
+            <button class="category-button" onclick="goToSections('shoes')">
+                <img src="https://i.pinimg.com/736x/70/0b/68/700b68a6cf797ca1c6e6165eddc5e746.jpg" width="20" height="auto" alt="Обувь">Обувь
+            </button>
+        </div>
+    </section>
+
+    <script>
+        $(document).ready(function() {
+            // Формируем набор элементов product-card с ценой >= $50
+            const $expensiveItems = $('.product-card').filter(function() {
+                // Получаем цену: либо из .old-price (для скидок), либо из первого span
+                const priceText = $(this).find('.old-price').length 
+                    ? $(this).find('.old-price').text() 
+                    : $(this).find('.price-cart span').first().text();
+                // Извлекаем числовое значение цены (удаляем символ $)
+                const price = parseFloat(priceText.replace('$', ''));
+                // Возвращаем true для элементов с ценой >= 50
+                return price >= 50;
+            });
+
+            // Добавляем золотую границу к выбранным элементам
+            $expensiveItems.css('border', '2px solid gold');
+
+        
+        });
+
+        function goToSection(SectionId) {
+            window.location.href = `forwomen.html#${SectionId}`;
+        }
+
+       function goToSections(sectionId) {
+    const userInput = window.prompt("Введите пол: М (мужской) или Ж (женский)");
+    if (userInput === null) return; // Exit if user cancels
+    const normalizedGender = userInput.toUpperCase();
+    if (normalizedGender !== 'М' && normalizedGender !== 'Ж') {
+        alert('Пожалуйста, введите М или Ж');
+        return;
+    }
+    const baseUrl = normalizedGender === 'М' ? 'formen.html' : 'forwomen.html';
+    window.location.href = `${baseUrl}#${sectionId}`;
+}
+        
+    </script>
+    
+</body>
+</html>

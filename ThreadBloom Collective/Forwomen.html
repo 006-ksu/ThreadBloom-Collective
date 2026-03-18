@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Женщинам</title>
+
+    <link rel="stylesheet" href="forwomen.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+</head>
+<body>
+    <header>
+        <h1>Женщинам</h1>
+    </header>
+
+    <!-- Панель управления цветами -->
+    <div class="color-controls">
+        <input type="button" value="Розовый" onclick="changeColor('#FFC0CB', 'black')">
+        <input type="button" value="Голубой" onclick="changeColor('#E0FFFF', 'black')">
+        <br><br>
+        <i><font size="5">Изменить цвет страницы</font></i>
+        <input type="button" value="Переключить" onclick="toggleColors()">
+    </div>
+
+    <script>
+        function changeColor(bgColor, fgColor) {
+            document.body.style.backgroundColor = bgColor;
+            document.body.style.color = fgColor;
+        }
+
+        function toggleColors() {
+            if (document.body.style.backgroundColor === '#FFC0CB' || document.body.style.backgroundColor === 'rgb(255, 192, 203)') {
+                document.body.style.backgroundColor = '#E0FFFF';
+                document.body.style.color = 'black';
+            } else {
+                document.body.style.backgroundColor = '#FFC0CB';
+                document.body.style.color = 'black';
+            }
+        }
+
+        window.onload = function() {
+            document.body.style.backgroundColor = '#ffffff';
+            document.body.style.color = '#000000';
+        };
+
+        $(function() {
+            // Установить данные
+            $('img').each(function() {
+                $(this).data("product", $(this).siblings("h4").text());
+            });
+            // Найти элементы с данными и получить значения
+            $('*').filter(function() {
+                return $(this).data("product") != null;
+            }).each(function() {
+                console.log("Элемент: " + this.tagName + " , связанное значение: " + $(this).data("product"));
+            });
+            // Удалить все данные
+            $('img').removeData();
+
+            // Новый код: логирование productVal для элементов с классом dcell
+            $('div.dcell').each(function() {
+                var productVal = $(this).data("product");
+                console.log("Product: " + productVal);
+            });
+        });
+    </script>
+ <script>
+    function addToCart(id, title, price) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    // Проверка, есть ли товар уже в корзине
+    const existing = cart.find(item => item.id === id);
+    if (existing) {
+      existing.quantity += 1;
+    } else {
+      cart.push({ id, title, price, quantity: 1 });
+    }
+
+    localStorage.setItem('cart', JSON.stringify(cart));
+
+    updateCartCount();
+  }
+
+  function updateCartCount() {
+    let cartCount = document.getElementById('cart-count');
+  
+    if (!cartCount) {
+      cartCount = document.createElement('span');
+      cartCount.id = 'cart-count';
+      cartCount.textContent = '0';
+      const cartButton = document.querySelector('.cart-button');
+      if (cartButton) {
+        cartButton.appendChild(cartCount);
+      } else {
+        console.error('Кнопка .cardbutton не найдена');
+        return;
+      }
+    }
+
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+    cartCount.textContent = totalCount;
+  }
+
+  document.addEventListener('DOMContentLoaded', updateCartCount);
+   </script>
+    <main>
+        <section class="category" id="popular">
+            <h2>Популярное</h2>
+            <div class="product-grid">
+                <div class="product-card" id="1">
+                    <img src="https://i.pinimg.com/736x/05/44/71/054471897c0fc6020823e8266df6efd3.jpg" alt="Топ черный">
+                    <h4 align="left">Черный базовый топ</h4>
+                    <p>Черный базовый топ — это универсальный элемент гардероба, который идеально подходит для создания стильных и многослойных образов</p>
+                    <p  class="price">$4.99</p>
+                    <button onclick=" addToCart(1, 'Топ черный женский', 4.99)">Купить</button>
+                </div>
+                <div class="product-card" id="19">
+                    <img src="https://i.pinimg.com/736x/3e/aa/1e/3eaa1edecfbb03b672a3132f9c89612b.jpg" alt="Платье ситцевое">
+                    <h4 align="left">Летнее платье</h4>
+                    <p>Летнее платье — это идеальный элемент гардероба для теплых дней, когда вам хочется легкости и свободы в движениях.</p>
+                    <p class="price">$44.99</p>
+                    <button onclick=" addToCart(19, 'Летнее платье', 44.99)">Купить</button>
+                </div>
+                <div class="product-card" id="20">
+                    <img src="https://i.pinimg.com/736x/58/f9/23/58f923e31ce3ecad2d6d544a7244331f.jpg" alt="Кожаная куртка">
+                    <h4 align="left">Кожаная куртка</h4>
+                    <p>Кожаная куртка — это бессмертная классика, которая добавляет смелый и edgy акцент в любой наряд. Элегантный и в то же время грубоватый вид делает ее универсальным элементом гардероба, который можно сочетать как с джинсами и футболкой для создания повседневного образа, так и с платьем для стильного вечернего выхода</p>
+                    <p class="price">$89.99</p>
+                    <button onclick=" addToCart(20, 'Кожанная куртка', 89.99)">Купить</button>
+                </div>
+                
+                
+            </div>
+        </section>
+        <section class="category" id="top wear">
+            <h2>Верхняя одежда</h2>
+            <div class="product-grid">
+                <div class="product-card" id="21">
+                    <img src="https://i.pinimg.com/736x/b7/07/25/b7072524d049fffaeb09dcf80f1c0930.jpg" alt="Пальто кофейное">
+                    <h4 align="left">Пальто кофейное</h4>
+                    <p>Кофейное пальто — это великолепный элемент верхней одежды, который сочетает в себе изысканный стиль и практичность. Его теплый, насыщенный цвет напоминает о уюте и комфорте, что делает его идеальным выбором для холодных месяцев года.</p>
+                    <p class="price">$104.99</p>
+                    <button onclick=" addToCart(21, 'Кофейное пальто', 104.99)">Купить</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://i.pinimg.com/736x/58/f9/23/58f923e31ce3ecad2d6d544a7244331f.jpg" alt="Кожаная куртка">
+                    <h4 align="left">Кожаная куртка</h4>
+                    <p>Кожаная куртка — это бессмертная классика, которая добавляет смелый и edgy акцент в любой наряд. Элегантный и в то же время грубоватый вид делает ее универсальным элементом гардероба, который можно сочетать как с джинсами и футболкой для создания повседневного образа, так и с платьем для стильного вечернего выхода</p>
+                    <p class="price">$89.99</p>
+                    <button onclick=" addToCart(20, 'Кожаная куртка', 89.99)">Купить</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://i.pinimg.com/736x/c1/33/dd/c133dd1a5475c69e4545655784304b53.jpg" alt="бомбер черный">
+                    <h4>Бомбер черный</h4>
+                    <p>Черный бомбер — это универсальный предмет одежды, который стал настоящим must-have в гардеробе каждой современной женщины. Своей стильной и непринужденной силуэт, он сочетает в себе элементы спортивного стиля и повседневной элегантности, позволяя создавать разные образы для множества случаев.</p>
+                    <p class="price">$74.99</p>
+                    <button onclick=" addToCart(22, 'Бомбер черный', 74.99)">Купить</button>
+                </div>
+            </div>
+        </section>
+        <section class="category" id="bottom-wear">
+            <h2>Футболки и толстовки</h2>
+            <div class="product-grid">
+                <div class="product-card" id="23">
+                    <img src="https://i.pinimg.com/736x/7c/d3/80/7cd3800652c6c74a386f58c4316a1ebc.jpg" alt="Футболка Skims">
+                    <h4 align="left">Черная футболка от Skims</h4>
+                    <p>Черная футболка от Skims — это идеальный пример того, как можно сочетать минимализм и стиль. Созданная с использованием высококачественных материалов, эта футболка обеспечивает не только комфорт, но и превосходную посадку на фигуре.</p>
+                    <p class="price">$37.00</p>
+                    <button  onclick=" addToCart(23, 'Черная футболка от Skims', 37.00)">Купить</button>
+                </div>
+                <div class="product-card" id="24">
+                    <img src="https://i.pinimg.com/736x/01/8c/73/018c7385d58baa89f1abecb95ed3234f.jpg" alt="Футболка оверсайз">
+                    <h4 align="left">Футболка оверсайз ситцевая</h4>
+                    <p>Футболка оверсайз ситцевая — стильный и удобный...</p>
+                    <p class="price">$39.99</p>
+                    <button onclick=" addToCart(24, 'Футболка оверсайз ситцевая', 39.99)" >Купить</button>
+                </div>
+                <div class="product-card" id="25">
+                    <img src="https://i.pinimg.com/736x/49/9c/17/499c171c7f984aba1c039aff4af5ced3.jpg" alt="Толстовка укороченная">
+                    <h4 align="left">Укороченная толстовка</h4>
+                    <p>Укороченная толстовка — это трендовое и практичное дополнение к любому гардеробу, которое сочетает в себе комфорт классической спортивной одежды и модные акценты</p>
+                    <p class="price">$49.99</p>
+                    <button  onclick=" addToCart(25, 'Футболка оверсайз ситцевая', 49.99)">Купить</button>
+                </div>
+            </div>
+        </section>
+        <section class="category" id="Shirts">
+            <h2>Рубашки и блузки</h2>
+            <div class="product-grid">
+                <div class="product-card" id="26">
+                    <img src="https://i.pinimg.com/736x/02/3b/cf/023bcf4f9ea3bfc1305ec89ff34436ab.jpg" alt="Рубашка белая">
+                    <h4 align="left">Рубашка белая оверсайз</h4>
+                    <p>Классическая белая рубашка — это основополагающий элемент гардероба, который должен присутствовать в шкафу каждого человека, стремящегося выглядеть стильно и солидно. Она не только символизирует элегантность, но и является универсальным предметом, способным трансформироваться под различные образы и ситуации</p>
+                    <p class="price">$34.99</p>
+                    <button  onclick=" addToCart(26, 'Рубашка белая оверсайз', 34.99)">Купить</button>
+                </div>
+                <div class="product-card" id="27">
+                    <img src="https://i.pinimg.com/736x/c4/ea/37/c4ea37d174d72d5dd8c6546ea0b6eee9.jpg" alt="Приталенная рубашка">
+                    <h4 align="left">Приталенная рубашка</h4>
+                    <p>Приталенная рубашка — это стильный и элегантный элемент мужского гардероба, который идеально подчеркивает фигуру и создает аккуратный силуэт. В отличие от стандартных моделей, приталенные рубашки имеют более адаптированный к телу крой, что делает их особенно актуальными для мужчин, стремящихся выглядеть современно и стильно.</p>
+                    <p class="price">$39.99</p>
+                    <button  onclick=" addToCart(27, 'Приталенная рубашка', 39.99)">Купить</button>
+                </div>
+                <div class="product-card" id="28">
+                    <img src="https://i.pinimg.com/736x/fb/43/82/fb4382984579d659efea82fc93d91983.jpg" alt="Рубашка-корсет">
+                    <h4 align="left">Рубашка-корсет</h4>
+                    <p>Рубашка-корсет — это уникальный и стильный элемент женского гардероба, который сочетает в себе функции как классической рубашки, так и корсета. Эта модель становится все более популярной благодаря своей способности подчеркивать фигуру и создавать выразительный силуэт, а также привнести в образ нотки элегантности и утонченности.</p>
+                    <p class="price">$44.99</p>
+                    <button onclick=" addToCart(28, 'Рубашка-корсет', 44.99)">Купить</button>
+                </div>
+            </div>
+        </section>
+        <section class="category" id="Skirts and dresses">
+            <h2>Платья и юбки</h2>
+            <div class="product-grid">
+                <div class="product-card" id="19">
+                    <img src="https://i.pinimg.com/736x/3e/aa/1e/3eaa1edecfbb03b672a3132f9c89612b.jpg" alt="Платье летнее">
+                    <h4 align="left">Летнее платье</h4>
+                    <p>Летнее платье — это идеальный элемент гардероба для теплых дней, когда вам хочется легкости и свободы в движениях.</p>
+                    <p class="price">$44.99</p>
+                    <button onclick=" addToCart(28, 'Летнее платье', 44.99)" >Купить</button>
+                </div>
+                <div class="product-card" id="29">
+                    <img src="https://i.pinimg.com/736x/91/e7/e7/91e7e7a6e4405d97944711414c6893ca.jpg" alt="Юбка карандаш">
+                    <h4 align="left">юбка-карандаш мини</h4>
+                    <p>Юбка-карандаш — это классический элемент женского гардероба, который с момента своего появления стал символом элегантности и стиля. Плотный, облегающий силуэт этой юбки подчеркивает фигуру, акцентируя внимание на талии и бедрах, что делает ее идеальным выбором для различных ситуаций — от офисных встреч до вечерних выходов.</p>
+                    <p class="price">$29.99</p>
+                    <button onclick=" addToCart(29, 'Юбка-карандаш', 29.99)">Купить</button>
+                </div>
+                <div class="product-card" id="30">
+                    <img src="https://i.pinimg.com/736x/4f/d5/c9/4fd5c9dadd9f85e435e684285797fc85.jpg" alt="Платье черное со спущенными плечами">
+                    <h4 align="left">Платье черное со спущенными плечами</h4>
+                    <p>Платье черное со спущенными плечами — это изысканный женского гардероба, который идеально подходит для различных мероприятий и позволяет продемонстрировать стройные плечи и красивую линию декольте. Эта модель сочетает в себе шарм классики и современный стиль, что делает ее универсальным выбором для любой ситуации.</p>
+                    <p class="price">$47.99</p>
+                    <button onclick=" addToCart(30, 'Платье черное со спущенными плечами', 47.99)">Купить</button>
+                </div>
+            </div>
+        </section>
+        <section class="category" id="jeans">
+            <h2>Джинсы</h2>
+            <div class="product-grid">
+                <div class="product-card" id="31">
+                    <img src="https://i.pinimg.com/736x/10/23/56/102356be9ee1ad03f36aff6220c28166.jpg" alt="Джинсы baggy">
+                    <h4 align="left">Черные джинсы baggy</h4>
+                    <p>Черные джинсы baggy — это идеальное сочетание комфорта и современного стиля, которое стало популярным выбором среди модников и любителей уличной моды. С легким, свободным кроем и непринужденным силуэтом, они предлагают максимальную свободу движений и отличный вариант для создания разнообразных образов.</p>
+                    <p class="price">$54.99</p>
+                    <button onclick=" addToCart(31, 'Черные джинсы baggy', 54.99)">Купить</button>
+                </div>
+                <div class="product-card" id="32">
+                    <img src="https://i.pinimg.com/736x/43/dd/96/43dd96aceda19c7863283cafb032150e.jpg" alt="Джинсы клеш">
+                    <h4 align="left">Синие джинсы клеш</h4>
+                    <p>Джинсы клеш — это одна из самых знаковых моделей одежды, которая вновь завоевывает популярность благодаря своей способности сочетать стиль и комфорт</p>
+                    <p class="price">$54.99</p>
+                    <button  onclick=" addToCart(32, 'Синие джинсы клеш', 54.99)">Купить</button>
+                </div>
+                <div class="product-card" id="33">
+                    <img src="https://i.pinimg.com/736x/fd/28/9d/fd289d72870c74cbcb3827fa9f0d0f35.jpg" alt="Прямые джинсы">
+                    <h4 align="left">Прямые джинсы</h4>
+                    <p>Прямые джинсы — это незаменимый элемент гардероба, который сочетает в себе простоту, стиль и универсальность. Этот классический фасон не только никогда не выходит из моды, но и подходит практически для любого случая, что делает его любимым выбором среди людей разных возрастов и стилей</p>
+                    <p class="price">$64.99</p>
+                    <button  onclick=" addToCart(33, 'Прямые джинсы', 64.99)">Купить</button>
+                </div>
+            </div>
+        </section>
+        <section class="category" id="shoes">
+            <h2>Обувь</h2>
+            <div class="product-grid">
+                <div class="product-card" id="2">
+                    <img src="https://i.pinimg.com/736x/b0/8f/79/b08f79f79f73f698a67b5dd5bdaf2421.jpg" alt="Конверсы">
+                    <h4>Конверсы черные</h4>
+                    <p>Черные конверсы — это классическая обувь, непревзойденная по своему стилю и универсальности.</p>
+                    <p class="price">$54.99</p>
+                    <button onclick=" addToCart(2, 'Конверсы чёрные', 20.99)">Купить</button>
+                </div>
+                <div class="product-card" id="34">
+                    <img src="https://i.pinimg.com/736x/ce/71/27/ce7127e8b23e9c27d7714356a4623e1c.jpg" alt="Туфли Mary Jane">
+                    <h4>Туфли черные Mary Jane</h4>
+                    <p>Туфли Mary Jane — это классическая и изысканная обувь, олицетворяющая женственность и элегантность. Названные в честь популярного персонажа комиксов «Buster Brown», эти туфли известны своим характерным дизайном и комфортабельной посадкой. Они становятся всё более популярными в модном мире благодаря своей универсальности и стилю.</p>
+                    <p class="price">$74.99</p>
+                    <button onclick=" addToCart(34, 'Туфли черные Mary Jane', 74.99)">Купить</button>
+                </div>
+                <div class="product-card" id="35">
+                    <img src="https://i.pinimg.com/736x/cc/f6/16/ccf6165c28b469653c694b7fb76c3061.jpg" alt="Туфли Saint Laurent">
+                    <h4>Туфли Saint Laurent</h4>
+                    <p>Туфли Saint Laurent — это не просто обувь, это настоящая икона стиля, олицетворяющая элегантность и современность. Они стали важной частью гардероба как для женщин, так и для мужчин, благодаря своему безупречному дизайну, качеству материалов и вниманию к деталям. Каждый экземпляр — это результат многолетних традиций модного дома, основанного Ивом Сен-Лораном.</p>
+                    <p class="price">$89.99</p>
+                    <button onclick=" addToCart(35, 'Туфли Saint Laurent', 89.99)">Купить</button>
+                </div>
+            </div>
+        </section>
+        <section class="category" id="bag">
+            <h2>Сумки</h2>
+            <div class="product-grid">
+                <div class="product-card" id="4">
+                    <img src="https://i.pinimg.com/736x/29/8e/bf/298ebfbddeda37270edcab0b7f782f92.jpg" alt="Сумка багет">
+                    <h4>Сумка багет</h4>
+                    <p>Сумка-багет — это-элегантный и стильный аксессуар с характерной вытянутой формой, напоминающей багетный хлеб.</p>
+                    <p class="price">$34.00</p>
+                    <button onclick="addToCart(4, 'Cумка багет', 3.00)">Купить</button>
+                </div>
+                <div class="product-card" id="36">
+                    <img src="https://i.pinimg.com/736x/83/74/91/837491fc77aeabab12ea5181cc3353d7.jpg" alt="Сумка Dior">
+                    <h4>Сумка Dior</h4>
+                    <p>Сумка Dior — это не просто аксессуар, а настоящий объект желания, олицетворяющий стиль, утонченность и элегантность. С момента своего появления сумки этой марки завоевали популярность и стали культовыми предметами в мире моды.</p>
+                    <p class="price">$84.99</p>
+                    <button onclick=" addToCart(36, 'Сумка Dior', 89.99)" >Купить</button>
+                </div>
+                <div class="product-card" id="11">
+                    <img src="https://i.pinimg.com/736x/14/c3/6c/14c36cc8b62c0ea3b62d44d6127a5be6.jpg" alt="Сумка пухлая розовая">
+                    <h4>Сумка пухлая розовая</h4>
+                    <p>Пухлая розовая сумка — это не просто аксессуар, а проявление стиля, индивидуальности и настроения. Этот предмет моды способен стать настоящим акцентом вашего образа, привнося в него нотку игривости и жизнерадостности. Яркий розовый цвет вызывает ассоциации с теплом, романтикой и весельем, что делает такую сумку идеальным вариантом как для повседневной носки, так и для особых случаев.</p>
+                    <p class="price">$44.99</p>
+                    <button onclick=" addToCart(11 , 'Сумка пухлая розовая', 44.99)">Купить</button>
+                </div>
+            </div>
+        </section>
+        <section class="category" id="accessories">
+            <h2>Аксессуары</h2>
+            <div class="product-grid">
+                <div class="product-card" id="37">
+                    <img src="https://i.pinimg.com/736x/7e/57/83/7e578341a2847930a80e7ae48aa1b61a.jpg" alt="Очки от mui mui">
+                    <h4>Очки от mui mui</h4>
+                    <p>Очки от Miu Miu — это не только аксессуар, но и истинное произведение искусства, которое олицетворяет уникальность, креативность и современный стиль. Бренд, основанный в 1993 году Мией Прада, известен своим ярким, игривым подходом к моде, и его очки не исключение. Каждая пара, созданная в рамках коллекций Miu Miu, становится настоящим акцентом любого наряда, привнося в него нотку индивидуальности и шика.</p>
+                    <p class="price">$6.00</p>
+                    <button onclick=" addToCart(37 , 'Очки от mui mui', 6.00)">Купить</button>
+                </div>
+                <div class="product-card" id="38">
+                    <img src="https://i.pinimg.com/736x/f3/69/87/f36987b5da6c2ab007a42be7a5d92b89.jpg" alt="Гетры">
+                    <h4>Гетры белые со звездами</h4>
+                    <p>Белые гетры со звездами — это оригинальный и стильный аксессуар, который может стать замечательным дополнением вашего гардероба. Они не только согревают в холодное время года, но и добавляют интересные акценты в любой наряд, позволяя вам выделиться из толпы.</p>
+                    <p class="price">$4.99</p>
+                    <button onclick=" addToCart(38 , 'Гетры белые со звездами', 4.99)">Купить</button>
+                </div>
+                <div class="product-card" id="39">
+                    <img src="https://i.pinimg.com/736x/57/21/56/5721566458e7c2289434a84da674b5a7.jpg" alt="Бандана золотистая">
+                    <h4>Бандана золотистая</h4>
+                    <p>Золотистая бандана — это универсальный и модный аксессуар, который способен добавить яркие акценты в ваш гардероб. С ее помощью можно создать множество уникальных образов, которые подчеркнут вашу индивидуальность и стиль. Бандана — это не просто элемент одежды, а настоящий манифест моды, играющий важную роль в различных стилях.</p>
+                    <p class="price">$1.99</p>
+                    <button onclick=" addToCart(39 , 'Бандана золотистая', 1.99)">Купить</button>
+                </div>
+            </div>
+        </section>
+        <section class="category" id="Grange">
+            <h2>Гранж</h2>
+            <div class="product-grid">
+                <div class="product-card" id="40">
+                    <img src="https://i.pinimg.com/736x/20/4a/ad/204aadd8985a70df603241277afed050.jpg" alt="red and black sweater">
+                    <h4 align="left">Красный свитер в черную полоску</h4>
+                    <p>Красно-черный свитер в стиле гранж — это смелое и эффектное решение для тех, кто хочет выделяться и привнести в свой гардероб немного бунтарского духа. Этот свитер сочетает в себе элементы рок-культуры и уличного стиля, создавая образ, полный энергии и индивидуальности</p>
+                    <p class="price">$34.99</p>
+                    <button onclick=" addToCart(40 , 'Красный свитер в черную полоску', 34.99)">Купить</button>
+                </div>
+                <div class="product-card" id="41">
+                    <img src="https://i.pinimg.com/736x/a3/65/65/a365650a3cf9c5fc5e142af140fc4b22.jpg" alt="Джинсы рванные оверсайз">
+                    <h4 align="left">Джинсы рванные оверсайз</h4>
+                    <p>Оверсайз рваные джинсы — это настоящая находка для тех, кто ценит стиль и комфорт в одном флаконе. Эта трендовая модель сочетает в себе элементы гранжа и уличной моды, предлагая свободный крой и делая акцент на индивидуальности. Рваные детали придают джинсам особый характер и бунтарский дух, что делает их идеальным выбором для смелых и модных образов</p>
+                    <p class="price">$44.99</p>
+                    <button onclick=" addToCart(41 , 'Джинсы рванные оверсайз', 44.99)">Купить</button>
+                </div>
+                <div class="product-card" id="2">
+                    <img src="https://i.pinimg.com/736x/b0/8f/79/b08f79f79f73f698a67b5dd5bdaf2421.jpg" alt="Конверсы">
+                    <h4>Конверсы черные</h4>
+                    <p>Черные конверсы — это классическая обувь, непревзойденная по своему стилю и универсальности.</p>
+                    <p class="price">$54.99</p>
+                    <button onclick=" addToCart(2 , 'Конверсы черные', 54.99)">Купить</button>
+                </div>
+            </div>
+        </section>
+        <section class="category" id="Coquette">
+            <h2>Coquette</h2>
+            <div class="product-grid">
+                <div class="product-card" id="42">
+                    <img src="https://i.pinimg.com/736x/c2/47/a7/c247a7849593a13298a49184a6f3df59.jpg" alt="юбка джинсовая мини">
+                    <h4 align="left">юбка джинсовая мини</h4>
+                    <p>Джинсовая юбка Coquette — это идеальный элемент любого гардероба, который effortlessly сочетает в себе женственность и комфорт. Бренд Coquette славится своим уникальным подходом к моде, создавая вещи, которые отражают актуальные тренды и при этом сохраняют timeless стиль. Джинсовая юбка этого марки — прекрасный пример того, как простота может быть элегантной и выразительной.</p>
+                    <p class="price">$16.99</p>
+                    <button onclick=" addToCart(42 , 'юбка джинсовая мини', 16.99)">Купить</button>
+                </div>
+                <div class="product-card" id="43">
+                    <img src="https://i.pinimg.com/736x/ba/df/51/badf51dd381cceccbd0b0eac2dacb2ac.jpg" alt="Розовый топ">
+                    <h4 align="left">Розовый топ</h4>
+                    <p>Розовый топ Coquette — это идеальное сочетание нежности и современного стиля, который позволяет выделиться из толпы. Бренд Coquette известен своим вниманием к деталям и использованию высококачественных материалов, и этот топ не является исключением. Он подходит как для повседневной носки, так и для создания более нарядных образов.</p>
+                    <p class="price">$9.99</p>
+                    <button onclick=" addToCart(43 , 'Розовый топ', 9.99)">Купить</button>
+                </div>
+                <div class="product-card" id="34">
+                    <img src="https://i.pinimg.com/736x/ce/71/27/ce7127e8b23e9c27d7714356a4623e1c.jpg" alt="Туфли Mary Jane">
+                    <h4>Туфли черные Mary Jane</h4>
+                    <p>Туфли Mary Jane — это классическая и изысканная обувь, олицетворяющая женственность и элегантность. Названные в честь популярного персонажа комиксов «Buster Brown», эти туфли известны своим характерным дизайном и комфортабельной посадкой. Они становятся всё более популярными в модном мире благодаря своей универсальности и стилю.</p>
+                    <p class="price">$74.99</p>
+                    <button onclick=" addToCart(34 , 'Туфли черные Mary Jane', 74.99)">Купить</button>
+                </div>
+            </div>
+        </section>
+        <section class="category" id="Old Money">
+            <h2>Old Money</h2>
+            <div class="product-grid" id="44">
+                <div class="product-card">
+                    <img src="https://i.pinimg.com/736x/24/d2/95/24d2955f73deeacbe19e1005b6837b0e.jpg" alt="Костюм пиджак и юбки">
+                    <h4 align="left">Костюм пиджак и юбки</h4>
+                    <p>Костюм в стиле Old Money — это символ утонченного вкуса, статусной роскоши и классической элегантности. Этот стиль отображает изысканное наследие и богатую историю, основанные на традициях номинированной аристократии. В отличие от более современных направлений, стиль Old Money делает акцент на качестве, а не на показной роскоши, создавая образ успешного и культурного человека.</p>
+                    <p class="price">$96.99</p>
+                    <button onclick=" addToCart(44 , 'Костюм пиджак и юбки', 96.99)">Купить</button>
+                </div>
+                <div class="product-card" id="45">
+                    <img src="https://i.pinimg.com/736x/47/b4/34/47b4342287bfbe6ed6f19baf327bdcb1.jpg" alt="Брюки классические белые">
+                    <h4 align="left">Брюки классические белые</h4>
+                    <p>Классические белые брюки — это один из самых универсальных и стильных элементов гардероба, который способен преобразить любой образ. Их чистота и простота делают их настоящим атрибутом утонченного стиля, позволяя создавать множество различных луков для различных поводов.</p>
+                    <p class="price">$64.99</p>
+                    <button onclick=" addToCart(45 , 'Брюки классические белые', 64.99)">Купить</button>
+                </div>
+                <div class="product-card" id="35">
+                    <img src="https://i.pinimg.com/736x/cc/f6/16/ccf6165c28b469653c694b7fb76c3061.jpg" alt="Туфли Saint Laurent">
+                    <h4>Туфли Saint Laurent</h4>
+                    <p>Туфли Saint Laurent — это не просто обувь, это настоящая икона стиля, олицетворяющая элегантность и современность. Они стали важной частью гардероба как для женщин, так и для мужчин, благодаря своему безупречному дизайну, качеству материалов и вниманию к деталям. Каждый экземпляр — это результат многолетних традиций модного дома, основанного Ивом Сен-Лораном.</p>
+                    <p class="price">$89.99</p>
+                    <button onclick=" addToCart(35 , 'Туфли Saint Laurent', 89.99)">Купить</button>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

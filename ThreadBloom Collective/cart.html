@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Корзина - Магазин</title>
+  <link rel="stylesheet" href="cart.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <img src="https://via.placeholder.com/1200x200?text=Магазин+Header" alt="Магазин">
+    <p class="header-text">Корзина</p>
+
+  </header>
+<script>
+ 
+document.addEventListener("DOMContentLoaded", function () {
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+  const container = document.querySelector('.cart-items');
+  const emptyBlock = document.querySelector('.cart-empty');
+  const summary = document.querySelector('.cart-summary');
+
+  if (cart.length === 0) {
+    container.style.display = 'none';
+    summary.style.display = 'none';
+    emptyBlock.style.display = 'block';
+    return;
+  }
+
+  emptyBlock.style.display = 'none';
+  container.style.display = 'block';
+  summary.style.display = 'block';
+
+  cart.forEach(item => {
+    const price = typeof item.price === 'string' ? parseFloat(item.price.replace('$', '')) : item.price;
+    const quantity = parseInt(item.quantity) || 1;
+    const itemTotal = price * quantity;
+
+    const div = document.createElement('div');
+    div.className = 'cart-item';
+    div.innerHTML = `
+      <h3>${item.title}</h3>
+      <p>Цена: $${item.price}</p>
+      <p>Количество: ${item.quantity}</p>
+      <p>Сумма: $${itemTotal.toFixed(2)}</p>
+    `;
+    container.appendChild(div);
+  });
+
+  updateTotal(); // Use the fixed updateTotal function
+  document.querySelector('.checkout-btn').disabled = false;
+});
+</script>
+
+
+</script>
+<script>
+
+function updateTotal() {
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+  let total = 0;
+
+  cart.forEach(item => {
+    // Ensure price is a valid number
+    const price = typeof item.price === 'string' 
+      ? parseFloat(item.price.replace('$', '')) || 0 
+      : (parseFloat(item.price) || 0);
+    
+    // Ensure quantity is a valid number
+    const quantity = parseInt(item.quantity) || 1;
+    
+    // Only add to total if both price and quantity are valid
+    if (!isNaN(price) && !isNaN(quantity)) {
+      total += price * quantity;
+    }
+  });
+
+  const totalElement = document.querySelector('.total-price');
+  if (totalElement) {
+    totalElement.textContent = `$${total.toFixed(2)}`;
+  }
+}</script>
+  <section class="cart-section">
+    <div class="cart-empty">
+      <p>Ваша корзина пуста</p>
+      <a href="shop.html" class="shop-now">Перейти к покупкам</a>
+    </div>
+    <div class="cart-items" style="display: none;"></div>
+    <div class="cart-summary">
+      <h3>Итого</h3>
+      <p>Общая сумма: <span class="total-price">$0.00</span></p>
+      <button class="checkout-btn" disabled>Оформить заказ</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Магазин. Все права защищены.</p>
+  </footer>
+
+  <script>
+    let quantities = {};
+    let total = 0;
+
+    
+    function updateCartDisplay() {
+      const cartItems = document.querySelector('.cart-items');
+      cartItems.innerHTML = '';
+      for (let id in quantities) {
+        let itemHtml = '';
+        if (id == 1) {
+          itemHtml = `
+            <div class="cart-item">
+              <img src="https://via.placeholder.com/100x150?text=Топ" alt="Топ черный женский">
+              <div class="item-details">
+                <h3>Топ черный женский</h3>
+                <p>Черный базовый топ — это универсальный элемент гардероба...</p>
+                <div class="price-quantity">
+                  <span class="old-price">$6.99</span>
+                  <span class="new-price">$4.99</span>
+                  <div class="quantity-control">
+                    <button class="quantity-btn" onclick="decreaseQuantity(${id})">-</button>
+                    <span class="quantity">${quantities[id]}</span>
+                    <button class="quantity-btn" onclick="increaseQuantity(${id})">+</button>
+                  </div>
+                </div>
+              </div>
+              <button class="remove-btn" onclick="removeItem(${id})">Удалить</button>
+            </div>
+          `;
+        } else if (id == 2) {
+          itemHtml = `
+            <div class="cart-item">
+              <img src="https://via.placeholder.com/100x150?text=Джинсы" alt="Джинсы оверсайз">
+              <div class="item-details">
+                <h3>Джинсы оверсайз</h3>
+                <p>Одна из самых популярных и универсальных моделей в мире моды...</p>
+                <div class="price-quantity">
+                  <span class="old-price">$25.00</span>
+                  <span class="new-price">$20.00</span>
+                  <div class="quantity-control">
+                    <button class="quantity-btn" onclick="decreaseQuantity(${id})">-</button>
+                    <span class="quantity">${quantities[id]}</span>
+                    <button class="quantity-btn" onclick="increaseQuantity(${id})">+</button>
+                  </div>
+                </div>
+              </div>
+              <button class="remove-btn" onclick="removeItem(${id})">Удалить</button>
+            </div>
+          `;
+        }
+        cartItems.innerHTML += itemHtml;
+      }
+    }
+ 
+    // Инициализация
+    updateTotal();
+  </script>
+</body>
+</html>

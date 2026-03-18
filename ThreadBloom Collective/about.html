@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>О нас — ThreadBloom Collective</title>
+  <link rel="stylesheet" href="about.css"/>
+   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="overlay">
+      <h1>О Нас</h1>
+    </div>
+  </header>
+<script>
+     $(function() {
+            // Установить данные
+            $('img').each(function() {
+                $(this).data("product", $(this).siblings("h4").text());
+            });
+            // Найти элементы с данными и получить значения
+            $('*').filter(function() {
+                return $(this).data("product") != null;
+            }).each(function() {
+                console.log("Элемент: " + this.tagName + " , связанное значение: " + $(this).data("product"));
+            });
+            // Удалить все данные
+            $('img').removeData();
+
+            // Новый код: логирование productVal для элементов с классом dcell
+            $('div.dcell').each(function() {
+                var productVal = $(this).data("product");
+                console.log("Product: " + productVal);
+            });
+        });
+</script>
+  <section class="intro">
+    <p>Добро пожаловать в <strong>ThreadBloom Collective</strong> — ваш надежный интернет-магазин одежды, где стиль встречается с качеством! Мы стремимся предложить вам уникальные, модные и удобные вещи, которые подчеркнут вашу индивидуальность и помогут вам выразить себя.</p>
+  </section>
+
+  <section class="gallery">
+    <img src="https://i.pinimg.com/736x/37/67/07/37670786a39464119e180f1b050842ea.jpg" alt="Fashion 1">
+    <img src="https://i.pinimg.com/736x/37/97/ee/3797eec7707ad13d436167367534943f.jpg" alt="Fashion 2">
+    <img src="https://i.pinimg.com/736x/3a/45/be/3a45be937b1585cfc46034401fe051ab.jpg" alt="Fashion 3">
+  </section>
+
+  <section class="mission">
+    <h2>Наша миссия</h2>
+    <p>Мы создали ThreadBloom Collective с одной целью: сделать стиль доступным для всех. Наша команда тщательно отбирает коллекции, включая как классические, так и современные тренды, чтобы вы всегда могли найти что-то особенное и трендовое. Мы верим, что стиль — это не только одежда, но и способ самовыражения, и мы хотим, чтобы каждый мог найти в нашем магазине то, что отражает его уникальную личность.</p>
+  </section>
+
+  <section class="gallery">
+    <img src="https://i.pinimg.com/736x/98/30/c6/9830c6a05727f4a6aaed2c9df723fe3c.jpg" alt="Fashion 4">
+    <img src="https://i.pinimg.com/736x/d2/d1/78/d2d178d6f126ff9350f4032aa606a8fb.jpg" alt="Fashion 5">
+    <img src="https://i.pinimg.com/736x/97/f4/f5/97f4f5f14a00f9380250aeb1ae75eae8.jpg" alt="Fashion 6">
+  </section>
+
+  <section class="philosophy">
+    <h2>Наша философия</h2>
+    <p>В ThreadBloom Collective мы придерживаемся принципов устойчивости и ответственного подхода к моде. Мы поддерживаем этичные бренды, которые заботятся о планете и своих работниках. Мы стремимся к прозрачности на каждом этапе — от выбора материалов до процесса производства, ведь важна не только ваша мода, но и забота о мире вокруг нас.</p>
+  </section>
+
+  <footer class="contacts">
+    <div class="social">
+      <p><img src="https://i.pinimg.com/736x/8e/25/ef/8e25efe93adc05a3b31838e32d891071.jpg" alt="Facebook"> ThreadBloom Collective</p>
+      <p><img src="https://i.pinimg.com/736x/8c/0c/bc/8c0cbcc004d23e1d7fc15f91e64bec2c.jpg" alt="Instagram"> ThreadBloom Collective</p>
+      <p><img src="https://i.pinimg.com/736x/ad/51/6e/ad516e33e876a80fe0a6889d636cb05f.jpg" alt="YouTube"> ThreadBloom Collective</p>
+       <p><img src="https://i.pinimg.com/736x/f1/e3/ef/f1e3efcd27b1ec5088d575a9c544c738.jpg" alt="TikTok"> ThreadBloom Collective</p>
+    </div>
+    <p class="email">ThreadBloomCollective@gmail.com</p>
+  </footer>
+</body>
+</html>

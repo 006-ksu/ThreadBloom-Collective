@@ -1,0 +1,107 @@
+<!DOCTYPE HTML>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Цветочный магазин — локальный jQuery</title>
+
+  <script src="jquery-3.7.1.min.js"></script>
+
+  <style>
+    h1 {
+      min-width: 70px;
+      border: thick double black;
+      margin: 0 auto;
+      text-align: center;
+      font-size: x-large;
+      padding: .5em;
+      color: darkgreen;
+      background-image: url("http://professorweb.ru/downloads/jquery/border.png");
+      background-size: contain;
+      margin-top: 0;
+    }
+    .dtable { display: table; }
+    .drow   { display: table-row; }
+    .dcell  { display: table-cell; padding: 10px; }
+    .dcell > * { vertical-align: middle; }
+    input {
+      width: 2em;
+      text-align: right;
+      border: thin solid black;
+      padding: 2px;
+    }
+    label {
+      width: 6em;
+      padding-left: .5em;
+      display: inline-block;
+    }
+    #buttonDiv { text-align: center; }
+    button { padding: 12px; }
+    #oblock {
+      display: block;
+      margin: 0 auto;
+      min-width: 700px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Цветочный магазин</h1>
+  <form method="post">
+    <div id="oblock" class="dtable">
+      <div id="row1" class="drow">
+        <div class="dcell">
+          <img src="https://i.pinimg.com/736x/ef/09/4a/ef094a411b5a88caa1e652ffba4f72e2.jpg" width="100" height="auto" alt="Астра">
+          <label for="astor">Астра:</label>
+          <input id="astor" name="astor" value="0" required>
+        </div>
+        <div class="dcell">
+          <img src="https://i.pinimg.com/736x/e4/77/29/e47729a00a17c08ebc730b0357cb45de.jpg"width="100" height="auto" alt="Нарцисс">
+          <label for="daffodil">Нарцисс:</label>
+          <input id="daffodil" name="daffodil" value="0" required>
+        </div>
+        <div class="dcell">
+          <img src="https://i.pinimg.com/736x/ac/ee/6e/acee6e15b00626ee03046809df229879.jpg" width="100" height="auto" alt="Роза">
+          <label for="rose">Роза:</label>
+          <input id="rose" name="rose" value="0" required>
+        </div>
+      </div>
+      <div id="row2" class="drow">
+        <div class="dcell">
+          <img src="https://i.pinimg.com/736x/51/bf/97/51bf97a52575cac1bf7e93be117c8f3f.jpg"width="100" height="auto" alt="Пион">
+          <label for="peony">Пион:</label>
+          <input id="peony" name="peony" value="0" required>
+        </div>
+        <div class="dcell">
+          <img src="https://i.pinimg.com/736x/87/16/2e/87162e66d6fe36e0f9fe009e72cd0753.jpg"width="100" height="auto" alt="Примула">
+          <label for="primula">Примула:</label>
+          <input id="primula" name="primula" value="0" required>
+        </div>
+        <div class="dcell">
+          <img src="https://i.pinimg.com/736x/07/47/a0/0747a0ffec1ee81b235cf8f589c6eea7.jpg"width="100" height="auto" alt="Подснежник">
+          <label for="snowdrop">Подснежник:</label>
+          <input id="snowdrop" name="snowdrop" value="0" required>
+        </div>
+      </div>
+    </div>
+
+    <div id="buttonDiv">
+      <button type="submit">Заказать</button>
+    </div>
+  </form>
+
+  <script>
+    $(function(){
+      $('img:odd').hover(
+        function(){
+          $(this).css('opacity', 0.5);
+          console.log('Навели на <img src="'+ this.src +'">');
+        },
+        function(){
+          $(this).css('opacity', 1);
+          console.log('Убрали с <img src="'+ this.src +'">');
+        }
+      );
+    });
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThreadBloom Collective</title>
+    <link rel="stylesheet" href="main.css">
+   
+    <script>
+  function addToCart(id, title, price) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    // Проверка, есть ли товар уже в корзине
+    const existing = cart.find(item => item.id === id);
+    if (existing) {
+      existing.quantity += 1;
+    } else {
+      cart.push({ id, title, price, quantity: 1 });
+    }
+
+    localStorage.setItem('cart', JSON.stringify(cart));
+
+    updateCartCount();
+  }
+
+  function updateCartCount() {
+    let cartCount = document.getElementById('cart-count');
+  
+    if (!cartCount) {
+      cartCount = document.createElement('span');
+      cartCount.id = 'cart-count';
+      cartCount.textContent = '0';
+      const cartButton = document.querySelector('.cardbutton');
+      if (cartButton) {
+        cartButton.appendChild(cartCount);
+      } else {
+        console.error('Кнопка .cardbutton не найдена');
+        return;
+      }
+    }
+
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+    cartCount.textContent = totalCount;
+  }
+
+  document.addEventListener('DOMContentLoaded', updateCartCount);
+</script>
+
+   <script>
+  function updateDateTime() {
+    const dateTimeElement = document.getElementById('current-date-time');
+    if (dateTimeElement) {
+      const now = new Date();
+      dateTimeElement.textContent = now.toLocaleString('ru-RU', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        timeZone: 'Europe/Moscow'
+      });
+    }
+  }
+
+  // Вызываем сразу при загрузке
+  updateDateTime();
+  // И обновляем каждую секунду
+  setInterval(updateDateTime, 1000);
+</script>
+
+    
+   
+</head>
+<body>
+    <header class="header">
+        <script language="JavaScript" type="text/JavaScript" defer>
+    function redirectTo(url) {
+      window.location.href = url;
+    }
+    
+    </script>
+
+        <div class="navbar">
+                 <button class="mainbutton ">Главная</button>
+     <button class="storebutton" onclick="redirectTo('shop.html')">Магазин</button>
+      <button class="blogbutton"onclick="redirectTo('blog.html')">Блог</button>
+      <button class="aboutbutton"onclick="redirectTo('about.html')">О нас</button>
+      <button class="cardbutton"onclick="redirectTo('cart.html')">Корзина</button>
+  </div>
+    <div class="hero">
+      <h1>ThreadBloom Collective</h1>
+      <p>«Weave Your Unique Story».</p>
+            <div id="current-date-time"></div>
+      <button onclick="redirectTo('shop.html')" >Купите сейчас</button>
+    </div> 
+
+    </header>
+
+    <main class="content">
+        <section class="section smart-casual">
+            <div class="text">
+                <h2>Smart casual</h2>
+                <p>Стиль smart casual представляет собой элегантное и расслабленное направление в одежде, которое идеально подходит для неформальных мероприятий, офисов с демократичным дресс-кодом и встреч с друзьями. Этот стиль объединяет элементы классической и повседневной одежды, позволяя создавать образы, которые выглядят стильно и ухоженно, но не слишком формально.
+
+В его основе лежат универсальные предметы гардероба, такие как хорошо скроенные брюки, джинсы без потертостей, рубашки, блейзеры и стильная обувь. Ключевыми аспектами smart casual являются комфорт и индивидуальность: здесь можно смело экспериментировать с текстурами, цветами и аксессуарами...</p>
+                <div class="buttons">
+                   <button class="readmore" onclick="goToArticle('smart-casual')">Читать подробнее</button>
+                    <button class="secondary" onclick="goToSection('Smart Casual')">Перейти в раздел</button>
+                </div>
+            </div>
+            <img src="https://i.pinimg.com/736x/37/67/07/37670786a39464119e180f1b050842ea.jpg" alt="Smart casual image" />
+        </section>
+
+        <section class="trends">
+            <img class="img1" src="https://n1s1.hsmedia.ru/f9/6f/06/f96f06a9694a1c97ed12977326205a5a/1192x894_0xSiAuNqeG_8728729238324579915.webp" alt="Trends image" />
+            <div>
+                <h3>20 главных трендов весны и лета 2025: самый полный гид</h3>
+                <p>Собрали главные итоги модных недель и рассказали...</p>
+                <button class="readmore1" onclick="goToArticle('maintrends')">Читать подробнее</button>
+            </div>
+        </section>
+
+        <section class="fashion-tips">
+            <div>
+                <img class="img2" src="https://i.pinimg.com/736x/bf/90/51/bf9051224c758d762fc710a3f8a654b9.jpg" alt="Fashion trends" />
+            </div>
+            <div>
+                <h3>Как выбрать одежду для стильных образов?</h3>
+                <p>Выбор одежды для стильных образов требует внимательности...</p>
+                <button class="readmore2" onclick="goToArticle('fashion-tips')">Читать подробнее</button>
+            </div>
+        </section>
+
+        <section class="products">
+            <div class="product-card" id="1">
+                <img src="https://i.pinimg.com/736x/05/44/71/054471897c0fc6020823e8266df6efd3.jpg" alt="Топ" />
+                <h4>Топ чёрный женский</h4>
+                <p>Чёрный базовый топ — это универсальный элемент гардероба, который идеально подходит для создания стильных и многослойных образов.</p>
+                <button onclick=" addToCart(1, 'Топ черный женский', 4.99)"class="cart-button" name="top" >Купить</button>
+                <p>$4.99</p>
+            </div>
+            <div class="product-card" id="2">
+                <img src="https://i.pinimg.com/736x/b0/8f/79/b08f79f79f73f698a67b5dd5bdaf2421.jpg" alt="Конверсы" />
+                <h4>Конверсы чёрные</h4>
+                <p>Чёрные конверсы — это классическая обувь, непревзойдённая по своему стилю и универсальности.</p>
+                <button onclick=" addToCart(2, 'Конверсы чёрные', 20.99)"class="cart-button" name="converse" >Купить</button>
+                <p>$20.99</p>
+            </div>
+            <div class="product-card" id="3">
+                <img src="https://i.pinimg.com/736x/28/85/5f/28855fc598f8e716a63fa39312b62c1e.jpg" alt="Джинсы" />
+                <h4>Джинсы мужские оверсайз</h4>
+                <p>Обеспечивают удобство и свободу движений, идеально подходят для повседневной носки и создания расслабленных образов.</p>
+                <button onclick=" addToCart(3, 'Джинсы мужские оверсайз', 39.00)" class="cart-button" name="jeans">Купить</button>
+                <p>$39.00</p>
+            </div>
+            <div class="product-card" id="4">
+                <img src="https://i.pinimg.com/736x/29/8e/bf/298ebfbddeda37270edcab0b7f782f92.jpg" alt="Сумка багет" />
+                <h4>Сумка багет</h4>
+                <p>Сумка-багет — это элегантный и стильный аксессуар с характерной вытянутой формой, напоминающей багетный хлеб.</p>
+                <button onclick="addToCart(4, 'Cумка багет', 3.00)" class="cart-button" name="bag">Купить</button>
+                <p>$3.00</p>
+            </div>
+        </section>
+    </main>
+    <script language="JavaScript" type="text/javascript">
+        document.write("Дата последней модификации: " + document.lastModified);
+
+       function goToArticle(articleId) {
+            window.location.href = `blog.html#${articleId}`;
+        }
+
+          
+    </script>
+    <footer class="footer">
+        <p>Республика Беларусь, г. Минск<br />пр-т Независимости 42</p>
+        <div class="socials">
+            <a href="#">🔗</a>
+            <a href="#">🔗</a>
+            <a href="#">🔗</a>
+        </div>
+    </footer>
+</body>
+</html>

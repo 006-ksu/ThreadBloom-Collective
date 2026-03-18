@@ -1,0 +1,251 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: sans-serif;
+    color: #222;
+    line-height: 1.6;
+    background: #fff;
+}
+
+.header {
+    background: url('https://i.pinimg.com/736x/a8/5f/05/a85f05ea2333c9b51794edab71f6188a.jpg') no-repeat center/cover;
+    color: white;
+    padding: 20px;
+    position: relative;
+    text-align: center;
+}
+
+.navbar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 10px;
+}
+
+.mainbutton, .storebutton, .blogbutton, .aboutbutton, .cardbutton {
+    width: 149px;
+    height: 90px;
+    flex: none;
+    margin: 0 8px;
+    border: none;
+    cursor: pointer;
+    background-color: rgba(0, 0, 0, 0);
+    font-size: 28px;
+    font-family: Roboto;
+    color: #eee;
+}
+
+/* Базовый стиль для всех кнопок */
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    font-family: Inter; /* Единый шрифт */
+    font-size: 16px; /* Единый размер текста */
+    transition: background-color 0.3s, color 0.3s; /* Плавные переходы */
+}
+
+/* Стиль для кнопки в hero */
+.hero button {
+    background-color: rgba(0, 0, 0, 0);
+    color: #eee;
+    border: 2px solid #fff;
+    height: 50px; /* Уменьшен для единообразия */
+    display: inline-block; /* Убираем некорректный display: center */
+    padding: 10px 20px;
+}
+
+/* Стиль для readmore кнопок */
+.readmore, .readmore1, .readmore2 {
+    background-color: rgb(230, 230, 230); 
+    color: #000; /* Черный текст */
+}
+
+/* Стиль для secondary кнопок */
+.secondary {
+    background-color: #000; /* Черный фон */
+    color: #eee; /* Белый текст */
+}
+
+/* Остальные стили остаются без изменений */
+.hero {
+    margin-top: 80px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.content {
+    padding: 40px 20px;
+}
+
+.section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.section .text {
+    flex: 1;
+    min-width: 300px;
+}
+
+.section img {
+    display: block;
+    width: 200px;
+    height: auto;
+}
+
+.section .buttons {
+    margin-top: 10px;
+}
+.trends,
+.fashion-tips {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.img {
+    display: block;
+    width: 600px;
+    height: auto;
+}
+.img1{
+
+display: block;
+    width: 400px;
+    height: auto;
+}
+.fashion-tips
+.img2{
+    display: block;
+    width: 300px;
+    height: auto;
+    align-items: right;
+
+}
+
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.product-card {
+    border: 1px solid #ddd;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.product-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.product-card img {
+    width: 50px;
+    height: auto;
+}
+.product-card p{
+    color:rgb(182, 179, 179);
+    font-size: 10px;
+    text-align: justify;
+}
+.product-card p:last-child{
+    color:Black;
+    font-weight: bold;
+    
+}
+.product-card button {
+    background: url('https://i.pinimg.com/736x/5c/d9/d2/5cd9d2dd8f9bcaaa4d2139d19bc23023.jpg') no-repeat center/cover;
+    width: 50px;
+    height: 50px;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+    text-indent: -9999px; /* Скрыть текст, если не нужен */
+    align-content: end;
+}
+
+
+.footer {
+    background: #f4f4f4;
+    text-align: center;
+    padding: 20px;
+}
+
+.footer .socials {
+    margin-top: 10px;
+}
+
+.socials a {
+  color: white;
+  margin: 0 10px;
+  font-size: 1.5em;
+}
+
+
+   @media (max-width: 576px) {
+            .section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .section img {
+                max-width: 100%;
+            }
+
+            .trends, .fashion-tips {
+                flex-direction: column;
+            }
+
+            .trends img, .fashion-tips img {
+                max-width: 100%;
+            }
+
+            .product-card {
+                width: 100%;
+            }
+
+            /* Shrink navbar buttons on mobile */
+            .navbar-nav .nav-link {
+                font-size: 0.9em;
+                padding: 0.25rem 0.5rem;
+            }
+
+            .navbar-brand {
+                font-size: 1.2em;
+            }
+        }
+
+        #current-date-time {
+            font-size: 1em;
+            color: #888;
+            margin: 10px 0;
+        }
+
+        #cart-count {
+            background-color: #e74c3c;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 50%;
+            margin-left: 5px;
+            font-size: 0.9em;
+        }
+    
